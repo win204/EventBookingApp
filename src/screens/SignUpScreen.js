@@ -6,6 +6,7 @@ import {
   ScrollView,
   SafeAreaView,
   StatusBar,
+  Image,
 } from 'react-native';
 import { appColors } from '../constants/appColors';
 import { Text, Space, Button, Input } from '../components';
@@ -43,7 +44,13 @@ export const SignUpScreen = ({ onNavigateToLogin, onSignUpSuccess }) => {
           value={fullName}
           onChangeText={setFullName}
           placeholder="Full name"
-          prefix={<Text text="👤" size={16} />}
+          prefix={
+            <Image
+              source={require('../../img/Profile.png')}
+              style={styles.inputIcon}
+              resizeMode="contain"
+            />
+          }
         />
 
         <Space height={16} />
@@ -54,7 +61,13 @@ export const SignUpScreen = ({ onNavigateToLogin, onSignUpSuccess }) => {
           placeholder="abc@email.com"
           type="email-address"
           allowClear
-          prefix={<Text text="✉️" size={16} />}
+          prefix={
+            <Image
+              source={require('../../img/Mail_icon.png')}
+              style={styles.inputIcon}
+              resizeMode="contain"
+            />
+          }
         />
 
         <Space height={16} />
@@ -64,7 +77,13 @@ export const SignUpScreen = ({ onNavigateToLogin, onSignUpSuccess }) => {
           onChangeText={setPassword}
           placeholder="Your password"
           isPassword
-          prefix={<Text text="🔒" size={16} />}
+          prefix={
+            <Image
+              source={require('../../img/Password_icon.png')}
+              style={styles.inputIcon}
+              resizeMode="contain"
+            />
+          }
         />
 
         <Space height={16} />
@@ -74,7 +93,13 @@ export const SignUpScreen = ({ onNavigateToLogin, onSignUpSuccess }) => {
           onChangeText={setConfirmPassword}
           placeholder="Confirm password"
           isPassword
-          prefix={<Text text="🔒" size={16} />}
+          prefix={
+            <Image
+              source={require('../../img/Password_icon.png')}
+              style={styles.inputIcon}
+              resizeMode="contain"
+            />
+          }
         />
 
         <Space height={28} />
@@ -98,14 +123,22 @@ export const SignUpScreen = ({ onNavigateToLogin, onSignUpSuccess }) => {
 
         {/* Social Buttons */}
         <TouchableOpacity style={styles.socialBtn}>
-          <Text text="G" size={20} weight="bold" color="#EA4335" style={styles.socialIcon} />
+          <Image
+            source={require('../../img/logo_gg.png')}
+            style={styles.socialIconImage}
+            resizeMode="contain"
+          />
           <Text text="Login with Google" size={15} color={appColors.text} weight="500" />
         </TouchableOpacity>
 
         <Space height={14} />
 
         <TouchableOpacity style={styles.socialBtn}>
-          <Text text="f" size={20} weight="bold" color="#1877F2" style={styles.socialIcon} />
+          <Image
+            source={require('../../img/logo_fb.png')}
+            style={styles.socialIconImage}
+            resizeMode="contain"
+          />
           <Text text="Login with Facebook" size={15} color={appColors.text} weight="500" />
         </TouchableOpacity>
 
@@ -159,8 +192,14 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     elevation: 2,
   },
-  socialIcon: {
-    marginRight: 14,
+  socialIconImage: {
+    width: 24,
+    height: 24,
+    marginRight: 12,
+  },
+  inputIcon: {
+    width: 20,
+    height: 20,
   },
   bottomRow: {
     flexDirection: 'row',

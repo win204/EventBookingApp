@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   Text as RNText,
+  Image,
 } from 'react-native';
 import { appColors } from '../../constants/appColors';
 
@@ -42,9 +43,15 @@ export const Input = ({
           onPress={() => setIsShowPassword(!isShowPassword)}
           style={styles.eyeBtn}
         >
-          <RNText style={styles.eyeText}>
-            {isShowPassword ? '👁️' : '🙈'}
-          </RNText>
+          <Image
+            source={
+              isShowPassword
+                ? require('../../../img/Hidden_icon.png')
+                : require('../../../img/Visibility_icon.png')
+            }
+            style={styles.eyeIcon}
+            resizeMode="contain"
+          />
         </TouchableOpacity>
       ) : (
         value && allowClear ? (
@@ -77,13 +84,15 @@ const styles = StyleSheet.create({
     color: appColors.text,
   },
   eyeBtn: {
-    padding: 6,
+    padding: 8,
   },
-  eyeText: {
-    fontSize: 16,
+  eyeIcon: {
+    width: 20,
+    height: 20,
+    tintColor: appColors.textSecondary,
   },
   clearBtn: {
-    padding: 6,
+    padding: 8,
   },
   clearText: {
     fontSize: 14,
