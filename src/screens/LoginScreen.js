@@ -12,7 +12,11 @@ import {
 import { appColors } from '../constants/appColors';
 import { Text, Space, Button, Input } from '../components';
 
-export const LoginScreen = ({ onNavigateToSignUp, onLoginSuccess }) => {
+export const LoginScreen = ({
+  onNavigateToSignUp,
+  onNavigateToForgotPassword,
+  onLoginSuccess,
+}) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isRemember, setIsRemember] = useState(false);
@@ -89,7 +93,10 @@ export const LoginScreen = ({ onNavigateToSignUp, onLoginSuccess }) => {
             <Text text="Remember Me" size={14} color={appColors.text} />
           </View>
 
-          <TouchableOpacity onPress={() => console.log('Forgot Password')}>
+          <TouchableOpacity
+            onPress={() => onNavigateToForgotPassword && onNavigateToForgotPassword()}
+            activeOpacity={0.7}
+          >
             <Text text="Forgot Password?" size={14} color={appColors.text} />
           </TouchableOpacity>
         </View>

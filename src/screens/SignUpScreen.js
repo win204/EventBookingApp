@@ -107,7 +107,7 @@ export const SignUpScreen = ({ onNavigateToLogin, onSignUpSuccess }) => {
         {/* Sign Up Button */}
         <Button
           text="SIGN UP"
-          onPress={() => onSignUpSuccess && onSignUpSuccess()}
+          onPress={() => onSignUpSuccess && onSignUpSuccess(email || 'abc@gmail.com')}
           icon={<Text text="  ➜" size={18} color={appColors.white} />}
           iconFlex="right"
         />

@@ -5,9 +5,14 @@ import SplashScreen from './src/screens/SplashScreen';
 import OnboardingScreen from './src/screens/OnboardingScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import SignUpScreen from './src/screens/SignUpScreen';
+import VerificationScreen from './src/screens/VerificationScreen';
+import ResetPasswordScreen from './src/screens/ResetPasswordScreen';
+import HomeScreen from './src/screens/HomeScreen';
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState('splash'); // 'splash' | 'onboarding' | 'login' | 'signup'
+  const [currentScreen, setCurrentScreen] = useState('splash'); // 'splash' | 'onboarding' | 'login' | 'signup' | 'verification' | 'resetPassword' | 'home'
+  const [userEmail, setUserEmail] = useState('abc@gmail.com');
+  const [previousScreen, setPreviousScreen] = useState('login');
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -31,14 +36,49 @@ export default function App() {
         return (
           <LoginScreen
             onNavigateToSignUp={() => setCurrentScreen('signup')}
-            onLoginSuccess={() => console.log('Login Success')}
+            onNavigateToForgotPassword={() => setCurrentScreen('resetPassword')}
+            onLoginSuccess={() => setCurrentScreen('home')}
           />
         );
       case 'signup':
         return (
           <SignUpScreen
             onNavigateToLogin={() => setCurrentScreen('login')}
-            onSignUpSuccess={() => setCurrentScreen('login')}
+            onSignUpSuccess={(email) => {
+              if (email) setUserEmail(email);
+              setPreviousScreen('signup');
+              setCurrentScreen('verification');
+            }}
+          />
+        );
+      case 'resetPassword':
+        return (
+          <ResetPasswordScreen
+            onNavigateBack={() => setCurrentScreen('login')}
+            onSubmitSuccess={(email) => {
+              if (email) setUserEmail(email);
+              setPreviousScreen('resetPassword');
+              setCurrentScreen('verification');
+            }}
+          />
+        );
+      case 'verification':
+        return (
+          <VerificationScreen
+            email={userEmail}
+            onNavigateBack={() => setCurrentScreen(previousScreen || 'login')}
+            onVerifySuccess={(code) => {
+              console.log('Verified OTP:', code);
+              setCurrentScreen('home');
+            }}
+          />
+        );
+      case 'home':
+        return (
+          <HomeScreen
+            onOpenDrawer={() => console.log('Open Drawer')}
+            onNotificationPress={() => console.log('Open Notifications')}
+            onEventPress={(event) => console.log('Selected Event:', event)}
           />
         );
       default:

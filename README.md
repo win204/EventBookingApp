@@ -7,7 +7,7 @@
 ## 📌 Tính năng chính
 
 - **Splash & Onboarding Screen**: Màn hình giới thiệu hướng dẫn (slider onboarding) và chào mừng người dùng.
-- **Authentication**: Giao diện Đăng nhập (**Login**) và Đăng ký (**Sign Up**).
+- **Authentication**: Giao diện Đăng nhập (**Login**), Đăng ký (**Sign Up**) và Xác thực OTP (**Verification**).
 - **Hỗ trợ Icon & Hình ảnh tùy biến**:
   - Tích hợp bộ icon hình ảnh sắc nét trong `img/` (`Mail.png`, `Password.png`, `Hidden.png`, `super g.png`, `Group 18560.png` cho các nút mạng xã hội Google / Facebook, logo và onboarding).
 - **Reusable UI Components**: Hệ thống UI Component tùy biến cao:
