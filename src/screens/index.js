@@ -12,5 +12,7 @@ export { ResetPasswordScreen } from './ResetPasswordScreen';
 export { default as ResetPasswordScreenDefault } from './ResetPasswordScreen';
 export { HomeScreen } from './HomeScreen';
 export { default as HomeScreenDefault } from './HomeScreen';
+export { MenuScreen } from './MenuScreen';
+export { default as MenuScreenDefault } from './MenuScreen';
 
 

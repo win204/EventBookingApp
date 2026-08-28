@@ -8,9 +8,10 @@ import SignUpScreen from './src/screens/SignUpScreen';
 import VerificationScreen from './src/screens/VerificationScreen';
 import ResetPasswordScreen from './src/screens/ResetPasswordScreen';
 import HomeScreen from './src/screens/HomeScreen';
+import MenuScreen from './src/screens/MenuScreen';
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState('splash'); // 'splash' | 'onboarding' | 'login' | 'signup' | 'verification' | 'resetPassword' | 'home'
+  const [currentScreen, setCurrentScreen] = useState('splash'); // 'splash' | 'onboarding' | 'login' | 'signup' | 'verification' | 'resetPassword' | 'home' | 'menu'
   const [userEmail, setUserEmail] = useState('abc@gmail.com');
   const [previousScreen, setPreviousScreen] = useState('login');
 
@@ -76,9 +77,19 @@ export default function App() {
       case 'home':
         return (
           <HomeScreen
-            onOpenDrawer={() => console.log('Open Drawer')}
+            onOpenDrawer={() => setCurrentScreen('menu')}
             onNotificationPress={() => console.log('Open Notifications')}
             onEventPress={(event) => console.log('Selected Event:', event)}
+          />
+        );
+      case 'menu':
+        return (
+          <MenuScreen
+            onNavigateBack={() => setCurrentScreen('home')}
+            onNavigateTo={(screen) => {
+              if (screen === 'logout') setCurrentScreen('login');
+              else console.log('Navigate to:', screen);
+            }}
           />
         );
       default:
