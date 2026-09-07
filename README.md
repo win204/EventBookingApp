@@ -22,9 +22,9 @@
 
 ## 🛠️ Công nghệ sử dụng
 
-- **React Native** (v0.81.5)
-- **Expo** (v54.0.36)
-- **React** (v19.1.0)
+- **React Native** (v0.86.3)
+- **Expo SDK** (v57.0.0)
+- **React** (v19.2.3)
 - **JavaScript**
 
 ---
@@ -61,13 +61,20 @@ EventHub/
 ### 1. Yêu cầu môi trường
 - Đã cài đặt [Node.js](https://nodejs.org/) (khuyến nghị bản LTS).
 - Đã cài đặt ứng dụng **Expo Go** trên điện thoại (Android / iOS) hoặc máy ảo giả lập.
+- Có tài khoản **Expo** (bắt buộc từ SDK 57). Đăng ký miễn phí tại [expo.dev/signup](https://expo.dev/signup).
 
 ### 2. Cài đặt dependencies
 ```bash
 npm install
 ```
 
-### 3. Khởi chạy ứng dụng
+### 3. Đăng nhập Expo CLI *(bắt buộc từ SDK 57)*
+```bash
+npx expo login
+```
+> ⚠️ Từ Expo Go SDK 57, bạn **bắt buộc phải đăng nhập** cả trên máy tính lẫn trong app Expo Go bằng cùng một tài khoản.
+
+### 4. Khởi chạy ứng dụng
 ```bash
 npx expo start
 ```
@@ -76,11 +83,11 @@ hoặc
 npm start
 ```
 
-### 4. Tùy chọn chạy trực tiếp:
+### 5. Tùy chọn chạy trực tiếp:
 - **Android**: Nhấn `a` trong terminal hoặc chạy `npm run android`
 - **iOS** *(yêu cầu macOS)*: Nhấn `i` trong terminal hoặc chạy `npm run ios`
 - **Web**: Nhấn `w` trong terminal hoặc chạy `npm run web`
-- **Thiết bị thật**: Quét mã QR trên terminal / trình duyệt bằng ứng dụng **Expo Go** (Android) hoặc Camera (iOS).
+- **Thiết bị thật**: Quét mã QR trên terminal bằng ứng dụng **Expo Go** (đã đăng nhập cùng tài khoản).
 
 ---
 
