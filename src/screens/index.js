@@ -14,5 +14,6 @@ export { HomeScreen } from './HomeScreen';
 export { default as HomeScreenDefault } from './HomeScreen';
 export { MenuScreen } from './MenuScreen';
 export { default as MenuScreenDefault } from './MenuScreen';
-
+export { EventDetailScreen } from './EventDetailScreen';
+export { default as EventDetailScreenDefault } from './EventDetailScreen';
 

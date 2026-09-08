@@ -9,11 +9,13 @@ import VerificationScreen from './src/screens/VerificationScreen';
 import ResetPasswordScreen from './src/screens/ResetPasswordScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import MenuScreen from './src/screens/MenuScreen';
+import EventDetailScreen from './src/screens/EventDetailScreen';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('splash'); // 'splash' | 'onboarding' | 'login' | 'signup' | 'verification' | 'resetPassword' | 'home' | 'menu'
   const [userEmail, setUserEmail] = useState('abc@gmail.com');
   const [previousScreen, setPreviousScreen] = useState('login');
+  const [selectedEvent, setSelectedEvent] = useState(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -79,7 +81,18 @@ export default function App() {
           <HomeScreen
             onOpenDrawer={() => setCurrentScreen('menu')}
             onNotificationPress={() => console.log('Open Notifications')}
-            onEventPress={(event) => console.log('Selected Event:', event)}
+            onEventPress={(event) => {
+              setSelectedEvent(event);
+              setCurrentScreen('eventDetail');
+            }}
+          />
+        );
+      case 'eventDetail':
+        return (
+          <EventDetailScreen
+            event={selectedEvent}
+            onNavigateBack={() => setCurrentScreen('home')}
+            onBookTicket={(event) => console.log('Book ticket:', event)}
           />
         );
       case 'menu':

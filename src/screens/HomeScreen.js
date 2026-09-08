@@ -277,9 +277,19 @@ export const HomeScreen = ({ onOpenDrawer, onNotificationPress, onEventPress }) 
                 <View
                   style={[
                     styles.eventBanner,
-                    { backgroundColor: event.bgGradient },
+                    { backgroundColor: event.id === 'e2' ? '#ADD8F0' : '#FFE0D2' },
                   ]}
                 >
+                  <Image
+                    source={event.id === 'e2'
+                      ? require('../../img/eventdetail2.png')
+                      : require('../../img/detailevent1.png')}
+                    style={[
+                      styles.eventBannerImage,
+                      event.id === 'e2' && styles.eventBannerImageE2,
+                    ]}
+                    resizeMode="cover"
+                  />
                   {/* Date Badge */}
                   <View style={styles.dateBadge}>
                     <Text
@@ -723,6 +733,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
+    overflow: 'hidden',
+  },
+  eventBannerImage: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    borderRadius: 14,
+  },
+  eventBannerImageE2: {
+    transform: [{ scale: 1.08 }],
   },
   dateBadge: {
     backgroundColor: 'rgba(255, 255, 255, 0.85)',
