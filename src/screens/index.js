@@ -16,4 +16,5 @@ export { MenuScreen } from './MenuScreen';
 export { default as MenuScreenDefault } from './MenuScreen';
 export { EventDetailScreen } from './EventDetailScreen';
 export { default as EventDetailScreenDefault } from './EventDetailScreen';
-
+export { MapViewScreen } from './MapViewScreen';
+export { default as MapViewScreenDefault } from './MapViewScreen';

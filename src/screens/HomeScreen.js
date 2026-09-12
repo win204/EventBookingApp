@@ -89,7 +89,7 @@ const NEARBY_EVENTS = [
   },
 ];
 
-export const HomeScreen = ({ onOpenDrawer, onNotificationPress, onEventPress }) => {
+export const HomeScreen = ({ onOpenDrawer, onNotificationPress, onEventPress, onNavigateToMap }) => {
   const [selectedCategory, setSelectedCategory] = useState('1');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('explore'); // explore | events | map | profile
@@ -534,7 +534,10 @@ export const HomeScreen = ({ onOpenDrawer, onNotificationPress, onEventPress }) 
         </TouchableOpacity>
 
         <TouchableOpacity
-          onPress={() => setActiveTab('map')}
+          onPress={() => {
+            setActiveTab('map');
+            onNavigateToMap?.();
+          }}
           style={styles.navTab}
           activeOpacity={0.7}
         >

@@ -10,6 +10,7 @@ import ResetPasswordScreen from './src/screens/ResetPasswordScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import MenuScreen from './src/screens/MenuScreen';
 import EventDetailScreen from './src/screens/EventDetailScreen';
+import MapViewScreen from './src/screens/MapViewScreen';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('splash'); // 'splash' | 'onboarding' | 'login' | 'signup' | 'verification' | 'resetPassword' | 'home' | 'menu'
@@ -85,6 +86,7 @@ export default function App() {
               setSelectedEvent(event);
               setCurrentScreen('eventDetail');
             }}
+            onNavigateToMap={() => setCurrentScreen('mapView')}
           />
         );
       case 'eventDetail':
@@ -93,6 +95,16 @@ export default function App() {
             event={selectedEvent}
             onNavigateBack={() => setCurrentScreen('home')}
             onBookTicket={(event) => console.log('Book ticket:', event)}
+          />
+        );
+      case 'mapView':
+        return (
+          <MapViewScreen
+            onNavigateHome={() => setCurrentScreen('home')}
+            onEventPress={(event) => {
+              setSelectedEvent(event);
+              setCurrentScreen('eventDetail');
+            }}
           />
         );
       case 'menu':
