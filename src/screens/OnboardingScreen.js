@@ -158,7 +158,7 @@ export const OnboardingScreen = ({ onFinish }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="transparent" translucent />
+      <StatusBar barStyle="dark-content" />
 
       {/* Onboarding Sliders */}
       <FlatList

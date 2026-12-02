@@ -104,7 +104,7 @@ export const HomeScreen = ({ onOpenDrawer, onNotificationPress, onEventPress, on
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={appColors.primary} />
+      <StatusBar barStyle="light-content" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}

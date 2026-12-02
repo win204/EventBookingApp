@@ -170,7 +170,7 @@ export const MapViewScreen = ({ onNavigateHome, onEventPress }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+      <StatusBar barStyle="dark-content" />
 
       {/* Nền bản đồ dự phòng đảm bảo hiển thị ngay lập tức */}
       <Image

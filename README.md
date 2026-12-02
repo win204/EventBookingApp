@@ -1,6 +1,6 @@
-# EventHub - React Native App 📱
+# EventBookingApp - React Native App 📱
 
-Ứng dụng di động **EventHub** được xây dựng bằng **React Native** & **Expo**, cung cấp giao diện quản lý và khám phá sự kiện với các component được tùy biến linh hoạt và tái sử dụng cao.
+Ứng dụng di động **EventBookingApp** được xây dựng bằng **React Native** & **Expo**, cung cấp giao diện quản lý và khám phá sự kiện với các component được tùy biến linh hoạt và tái sử dụng cao.
 
 ---
 
@@ -22,9 +22,9 @@
 
 ## 🛠️ Công nghệ sử dụng
 
-- **React Native** (v0.86.3)
-- **Expo SDK** (v57.0.0)
-- **React** (v19.2.3)
+- **React Native** (v0.88.1)
+- **Expo SDK** (v58)
+- **React** (v19.3.0)
 - **JavaScript**
 
 ---
@@ -32,7 +32,7 @@
 ## 📂 Cấu trúc thư mục
 
 ```text
-EventHub/
+EventBookingApp/
 ├── assets/             # Tài nguyên ứng dụng mặc định (adaptive-icon, favicon, icon, splash-icon)
 ├── img/                # Hình ảnh minh họa & icon giao diện:
 │   ├── logo_onboarding.png
@@ -59,20 +59,27 @@ EventHub/
 ## 🚀 Cài đặt & Khởi chạy
 
 ### 1. Yêu cầu môi trường
-- Đã cài đặt [Node.js](https://nodejs.org/) (khuyến nghị bản LTS).
-- Đã cài đặt ứng dụng **Expo Go** trên điện thoại (Android / iOS) hoặc máy ảo giả lập.
-- Có tài khoản **Expo** (bắt buộc từ SDK 57). Đăng ký miễn phí tại [expo.dev/signup](https://expo.dev/signup).
+- Đã cài đặt [Node.js](https://nodejs.org/) 22.13+ (nhánh 22), 24.3+ (nhánh 24), hoặc 26+. Expo SDK 58 không hỗ trợ các nhánh Node.js lẻ.
+- Đã cài đặt ứng dụng **Expo Go tương thích SDK 58** trên điện thoại (Android / iOS) hoặc máy ảo giả lập.
+- Có tài khoản **Expo** để đăng nhập khi Expo Go yêu cầu. Đăng ký miễn phí tại [expo.dev/signup](https://expo.dev/signup).
 
 ### 2. Cài đặt dependencies
 ```bash
 npm install
 ```
 
-### 3. Đăng nhập Expo CLI *(bắt buộc từ SDK 57)*
+Trên PowerShell, nếu gặp lỗi `npm.ps1 cannot be loaded`, dùng `npm.cmd` và `npx.cmd` thay cho `npm` và `npx`:
+
+```powershell
+npm.cmd install
+npm.cmd start -- --clear
+```
+
+### 3. Đăng nhập Expo CLI khi Expo Go yêu cầu
 ```bash
 npx expo login
 ```
-> ⚠️ Từ Expo Go SDK 57, bạn **bắt buộc phải đăng nhập** cả trên máy tính lẫn trong app Expo Go bằng cùng một tài khoản.
+> Khi Expo Go yêu cầu đăng nhập (đặc biệt trên thiết bị iOS thật), đăng nhập Expo CLI và Expo Go bằng cùng một tài khoản.
 
 ### 4. Khởi chạy ứng dụng
 ```bash
@@ -89,5 +96,17 @@ npm start
 - **Web**: Nhấn `w` trong terminal hoặc chạy `npm run web`
 - **Thiết bị thật**: Quét mã QR trên terminal bằng ứng dụng **Expo Go** (đã đăng nhập cùng tài khoản).
 
+Máy tính và điện thoại cần kết nối cùng mạng Wi-Fi. Nếu kết nối LAN không hoạt động, thử `npx expo start --tunnel`.
+
+### 6. Kiểm tra sau khi nâng SDK
+
+```bash
+npx expo install --check
+npx expo-doctor
+```
+
+Tham khảo [hướng dẫn nâng cấp Expo SDK](https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough/) và [thay đổi của SDK 58](https://expo.dev/changelog/sdk-58).
+
 ---
+
 

@@ -291,7 +291,7 @@ export const MenuScreen = ({ onNavigateBack, onNavigateTo }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={appColors.white} />
+      <StatusBar barStyle="dark-content" />
 
       {/* Header */}
       <SafeAreaView style={styles.safeHeader}>

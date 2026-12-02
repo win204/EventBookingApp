@@ -19,7 +19,7 @@ export const SignUpScreen = ({ onNavigateToLogin, onSignUpSuccess }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={appColors.white} />
+      <StatusBar barStyle="dark-content" />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}

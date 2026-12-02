@@ -32,7 +32,7 @@ export const EventDetailScreen = ({ event = DEFAULT_EVENT, onNavigateBack, onBoo
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={data.bgGradient} />
+      <StatusBar barStyle="light-content" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         <View style={styles.hero}>
           <Image
